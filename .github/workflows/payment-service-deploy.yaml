@@ -1,0 +1,26 @@
+name: 01 Payment Service Deployment Calling Workflow
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  run-unit-tests-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Execute Unit Tests
+        run: echo "Running Unit Tests"
+  build-payment-artifact-job:
+    runs-on: ubuntu-latest
+    needs: run-unit-tests-job
+
+    steps:
+      - name: Build Payment Artifact
+        run: echo "Building Payment Artifact"
+
+  deploy-payment-service-job:
+    needs: build-payment-artifact-job
+    uses: ./.github/workflows/02-deploy.yaml
+    with:
+      application-name: payment-service
+      run-security-scan: true
+      replicas: 3
