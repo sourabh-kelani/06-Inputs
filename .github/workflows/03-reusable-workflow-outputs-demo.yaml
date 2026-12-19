@@ -1,0 +1,15 @@
+name: 02 - Job reusable workflow outputs Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Application
+        id: deploy
+        run: |
+          echo "Deploying application..."
+          sleep 3
+          echo "deployment_url=https://cwvj-demo.com" >> $GITHUB_OUTPUT
